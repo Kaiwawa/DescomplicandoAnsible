@@ -1,0 +1,49 @@
+name: ansible-playbase
+services:
+  ubuntu-ansible:
+    build:
+      context: .
+      args:
+        INSTALL_ANSIBLE: "true"
+    container_name: ubuntu-ansible
+    restart: always
+    networks:
+      ansible-network:
+        ipv4_address: 172.20.0.10
+    command: sleep infinity
+    hostname: ansible
+    volumes:
+      - /root/LinuxTips/DescomplicandoAnsible/day1/Ansible:/ansible
+
+  ubuntu-cobaia-1:
+    build:
+      context: .
+      args:
+        INSTALL_ANSIBLE: "false"
+    container_name: ubuntu-cobaia-1
+    restart: always
+    networks:
+      ansible-network:
+        ipv4_address: 172.20.0.11
+    command: sleep infinity
+    hostname: cobaia-1
+
+  ubuntu-cobaia-2:
+    build:
+      context: .
+      args:
+        INSTALL_ANSIBLE: "false"
+    container_name: ubuntu-cobaia-2
+    restart: always
+    networks:
+      ansible-network:
+        ipv4_address: 172.20.0.12
+    command: sleep infinity
+    hostname: cobaia-2
+
+networks:
+  ansible-network:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.20.0.0/24
